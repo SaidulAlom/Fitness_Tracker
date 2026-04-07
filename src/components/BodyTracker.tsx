@@ -23,7 +23,7 @@ export default function BodyTracker() {
   const [form, setForm] = useState(EMPTY);
   const [active, setActive] = useState<Metric>('weight');
   const chartRef = useRef<HTMLCanvasElement>(null);
-  const chartInstance = useRef<Chart | null>(null);
+  const chartInstance = useRef<Chart<'line', (number | null)[], string> | null>(null);
 
   const load = async () => setEntries(await fetchBodyEntries());
 

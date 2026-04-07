@@ -30,7 +30,7 @@ export async function signIn(_: unknown, formData: FormData) {
     password: String(formData.get('password') ?? ''),
   });
   if (error || !data?.accessToken) return { error: error?.message ?? 'Sign in failed.' };
-  await setAuthCookies(data.accessToken, data.refreshToken);
+  await setAuthCookies(data.accessToken, data.refreshToken ?? '');
   redirect('/progress');
 }
 
@@ -45,7 +45,7 @@ export async function signUp(_: unknown, formData: FormData) {
   if (error) return { error: error.message };
   if (data?.requireEmailVerification) return { verify: true, email: String(formData.get('email')) };
   if (data?.accessToken) {
-    await setAuthCookies(data.accessToken, data.refreshToken);
+    await setAuthCookies(data.accessToken, data.refreshToken ?? '');
     redirect('/progress');
   }
   return { error: 'Unexpected response.' };
@@ -58,7 +58,7 @@ export async function verifyEmail(_: unknown, formData: FormData) {
     otp: String(formData.get('otp') ?? '').trim(),
   });
   if (error || !data?.accessToken) return { error: error?.message ?? 'Invalid code.' };
-  await setAuthCookies(data.accessToken, data.refreshToken);
+  await setAuthCookies(data.accessToken, data.refreshToken ?? '');
   redirect('/progress');
 }
 

@@ -229,7 +229,7 @@ export async function fetchMeals(date?: string): Promise<Meal[]> {
     .from('meals')
     .select('id, date, name, calories, protein, carbs, fat')
     .order('created_at', { ascending: true });
-  const { data, error } = await (date ? (base as ReturnType<typeof base.eq>).eq('date', date) : base);
+  const { data, error } = date ? await base.eq('date', date) : await base;
   if (error) return [];
   return (data as Meal[]) ?? [];
 }

@@ -33,7 +33,7 @@ export default function Navigation() {
 
   useEffect(() => {
     getInsforge().auth.getCurrentUser().then(({ data }) => {
-      if (data?.user) setUser({ email: data.user.email, name: data.user.name });
+      if (data?.user) setUser({ email: data.user.email, name: data.user.profile?.name });
     });
   }, [pathname]);
 

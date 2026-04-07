@@ -150,6 +150,7 @@ export default function ActiveWorkout() {
   };
 
   if (!session && !done) return null;
+  if (!session) return null;
 
   /* ── Completion Screen ── */
   if (done) {
